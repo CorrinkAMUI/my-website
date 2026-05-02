@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Retro Website</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Verdana, Arial, sans-serif;
+      background: url('background.jpg') center center / cover no-repeat fixed;
+      min-height: 100vh;
+      color: #eef3ff;
+    }
+
+    .page {
+      width: min(1100px, 92vw);
+      margin: 40px auto;
+      background: linear-gradient(180deg, #5474ff 0%, #3a56dc 100%);
+      border: 4px solid #2e43aa;
+      border-radius: 36px;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.35);
+      overflow: hidden;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 24px;
+      background: linear-gradient(180deg, #5f7dff 0%, #3e59dc 100%);
+      border-bottom: 3px solid #2d44b7;
+    }
+
+    .header img {
+      width: 88px;
+      height: 88px;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 3px solid #dbe5ff;
+      background: #fff;
+    }
+
+    .header-text h1 {
+      margin: 0;
+      font-size: 2.1rem;
+      line-height: 1.1;
+    }
+
+    .header-text p {
+      margin: 6px 0 0;
+      font-size: 1rem;
+      color: #d8e3ff;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 230px 1fr 170px;
+      gap: 14px;
+      padding: 14px;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .panel {
+      background: rgba(221,231,255,0.22);
+      border: 3px solid #8eabff;
+      border-radius: 14px;
+      overflow: hidden;
+      backdrop-filter: blur(2px);
+    }
+
+    .panel-title {
+      padding: 10px 12px;
+      font-weight: bold;
+      text-align: center;
+      background: linear-gradient(180deg, #7ea0ff 0%, #5570ea 100%);
+      border-bottom: 2px solid #415ccf;
+      color: #f8fbff;
+    }
+
+    .sidebar, .rightbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .menu {
+      padding: 8px;
+    }
+
+    .menu a {
+      display: block;
+      margin: 6px 0;
+      padding: 8px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #f7f9ff;
+      background: linear-gradient(180deg, #6686ff 0%, #4964d5 100%);
+      border: 1px solid #3149ad;
+      font-size: 0.95rem;
+    }
+
+    .menu a:hover {
+      background: linear-gradient(180deg, #7a98ff 0%, #5873e8 100%);
+    }
+
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hero {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      border-top: 2px solid #cfe0ff;
+    }
+
+    .content-box {
+      padding: 16px;
+      line-height: 1.8;
+      color: #eef3ff;
+      font-size: 0.97rem;
+    }
+
+    .content-box p {
+      margin: 0 0 14px;
+    }
+
+    .updates {
+      max-height: 240px;
+      overflow: auto;
+      padding: 12px 16px;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .updates p {
+      margin: 0 0 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.18);
+    }
+
+    .poster-list {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .poster-list img {
+      width: 100%;
+      border-radius: 10px;
+      border: 2px solid #c9d8ff;
+      object-fit: cover;
+      background: #fff;
+    }
+
+    .buttons-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 14px 0;
+    }
+
+    .mini-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: #ffd4ef;
+      color: #5a2d74;
+      border: 1px solid #c58bbb;
+      font-size: 0.82rem;
+      font-weight: bold;
+    }
+
+    .footer {
+      padding: 18px;
+      text-align: center;
+      color: #dbe5ff;
+      font-size: 0.9rem;
+      border-top: 3px solid #2d44b7;
+      background: linear-gradient(180deg, #4f6ef4 0%, #3a56dc 100%);
+    }
+
+    .corner-links {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 200px;
+      background: linear-gradient(180deg, #7a96ff 0%, #5972e5 100%);
+      border: 3px solid #3148af;
+      border-radius: 16px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+      overflow: hidden;
+    }
+
+    .corner-links .panel-title {
+      border-bottom: 2px solid #3148af;
+    }
+
+    .corner-links .menu {
+      padding: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .corner-links {
+        position: static;
+        width: min(1100px, 92vw);
+        margin: 0 auto 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="header">
+      <img src="icon.png" alt="Website icon" />
+      <div class="header-text">
+        <h1>Daniele's Website</h1>
+        <p>My corner of the web</p>
+      </div>
+    </div>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="panel">
+          <div class="panel-title">This Website</div>
+          <div class="menu">
+            <a href="#">Home</a>
+            <a href="#">About Me</a>
+            <a href="#">My Games</a>
+            <a href="#">Anime Reviews</a>
+            <a href="#">Artworks</a>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Other Pages</div>
+          <div class="menu">
+            <a href="cats.html">Cats</a>
+            <a href="music.html">Music</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="links.html">Links</a>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div class="panel">
+          <div class="panel-title">Welcome to my website!</div>
+          <img class="hero" src="hero.jpg" alt="Hero banner" />
+          <div class="content-box">
+            <p>Hello! This is my retro-style website. I can write anything here: intro, favorite games, anime, photos, or random thoughts.</p>
+            <p>You can change every image here with your own design. You can also make separate pages and connect them from the left menu or the corner links box.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Changelog / Blog</div>
+          <div class="updates">
+            <p><strong>22/04/2026</strong> - I started building my website in VS Code.</p>
+            <p><strong>22/04/2026</strong> - Added a retro blue layout.</p>
+            <p><strong>22/04/2026</strong> - Next step: add my own links and pictures.</p>
+          </div>
+        </div>
+
+        <div class="buttons-row">
+          <div class="mini-btn">My Site</div>
+          <div class="mini-btn">Anime</div>
+          <div class="mini-btn">Games</div>
+          <div class="mini-btn">Gallery</div>
+        </div>
+      </main>
+
+      <aside class="rightbar">
+        <div class="panel">
+          <div class="panel-title">Cool Posters</div>
+          <div class="poster-list">
+            <img src="poster1.jpg" alt="Poster 1" />
+            <img src="poster2.jpg" alt="Poster 2" />
+            <img src="poster3.jpg" alt="Poster 3" />
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="footer">
+      2026 © My Website
+    </div>
+  </div>
+
+  <div class="corner-links">
+    <div class="panel-title">My Links</div>
+    <div class="menu">
+      <a href="site1.html">Special Page 1</a>
+      <a href="site2.html">Special Page 2</a>
+      <a href="site3.html">Special Page 3</a>
+    </div>
+  </div>
+</body>
+</html>
